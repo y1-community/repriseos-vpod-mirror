@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T16:45:56Z",
+  "generated_at": "2026-12-24T21:44:39Z",
   "source_repo": "y1-community/repriseos-vpod",
   "source_fallback_repo": "ryan-specter/repriseos-vpod",
   "mirror_repo": "y1-community/repriseos-vpod-mirror",
@@ -75,7 +75,7 @@
       "source_fallback_url": "https://github.com/ryan-specter/repriseos-vpod/releases/tag/0.5.5",
       "published_at": "2026-12-24T03:40:45Z",
       "prerelease": false,
-      "source_notes": "# RepriseOS for Innioasis Y2 (vPod Preview)\r\n\r\nThis preview brings **RepriseOS** to the Innioasis Y2 via **vPod**, our iPod classic emulator on Iridium.\r\n\r\nCreated by `@lgreitis` and contributors, RepriseOS is Apple's original iPod classic 2.0.5 firmware, patched and extended with native add-ons. vPod runs it untouched on the Y2, alongside a small set of our own extensions for the Y2's wireless hardware.\r\n\r\n## iPod classic fundamentals\r\n* **Real iPod firmware:** Stock menus, Cover Flow, On-The-Go playlists, and Click Wheel navigation.\r\n* **Standard syncing:** Works with iTunes, Finder, and third-party tools like iOpenPod.\r\n* **Click Wheel games:** Plays original iPod Click Wheel games alongside community ports (Doom, 2048, Bounce, Gravity Defied, and more).\r\n\r\n## What RepriseOS adds (core & extensions)\r\n* **Drag-and-drop music:** Use **Folder Sync** to copy tracks, TV shows, and playlists straight onto the player without iTunes.\r\n* **Extra audio formats:** Native playback for **FLAC, Opus, Vorbis, WavPack, and Hi-Res WAV/AIFF** alongside Apple's built-in codecs.\r\n* **Queueing & library tools:** **Play Next / Play Last / Up Next** queueing, **Album Artist** browsing, **Cover Grid**, custom library sorting, **File Info**, and raised library size limits.\r\n* **Podcasts, audiobooks & stats:** Fast seeking in long AAC/ALAC files, chapter menus, a fix for files over 13.5 hours, partial-play indicators, Now Playing sleep timer, **Last.fm / ListenBrainz** scrobbling, and a yearly **Music Recap**.\r\n* **EQ & audio effects:** Distortion-free stock EQ presets, a **five-band Custom EQ**, **Crossfeed**, **Bass Enhancement**, **Compressor**, **Fatigue Reduction**, **Surround**, balance/channel controls, and **EU volume limit** removal.\r\n* **Appearance & system:** Instant **Dark Mode**, custom themes and accent colours, **Night Shift**, a **Lock Screen** clock, battery percentage, custom clicker routing, extra languages, and **Homebrew** apps/games under Extras.\r\n\r\n## Built for the Innioasis Y2\r\n* **Wi-Fi & Bluetooth controls:** Manage the Y2's wireless connections and pair headphones directly from Settings.\r\n* **Get More (over Wi-Fi):** Browse and install Click Wheel games, homebrew apps, and RepriseOS extensions right on the player.\r\n* **YouTube Music (experimental):** Search tracks with the click wheel and download them to the player for offline playback.\r\n\r\n## Preview status & known issues\r\nThis is an early preview for testing. Back up your music and microSD card before flashing (a fresh card is formatted on first boot; an existing vPod card is left alone).\r\n\r\n* **Working:** Booting RepriseOS in vPod, stock playback and syncing, Click Wheel and homebrew games, RepriseOS extensions, and the Y2 Wi-Fi, Bluetooth, Get More, and YouTube Music extensions.\r\n* **Not available yet:** Voice recording and FM radio (missing on both Y2 and real iPod classic hardware).\r\n* **Known rough edges:** Stacking software codecs (like FLAC) with multiple audio effects can cause stutter, and huge libraries with many extensions can run short on RAM (turning off Menu Covers in `Settings \u203a Appearance` helps). Wireless pairing, sleep behaviour, and general emulator stability are still being refined.\r\n* **Crash recovery:** If an extension crashes, RepriseOS logs it to `/Reprise/Crashes/` and skips it on the next boot. Attach that log when opening an issue.\r\n\r\n---\r\n\r\n**Links:** [RepriseOS](https://repriseos.com) (`@lgreitis` & contributors) \u00b7 [Iridium & vPod site](https://ryan-specter.github.io/y2linux-vpod/repriseos)",
+      "source_notes": "Preview development build. Not a finished release.\n\nRepriseOS 0.5.5 on the Innioasis Y2 with Iridium and vPod. One firmware in this repository.\n\nInstall:\n1. In Innioasis Updater CE, choose RepriseOS for Y2 and click Install.\n2. Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n3. Back up your card and music first. Flashing writes the player and leaves the microSD card as it is. A new microSD card is set up as FAT32.\n\nVideo playback fixed in this build (24 December 2026):\n- Playback, pause and resume, replay, and seeking with the scrubber now work on the Y2. Press Select/OK while a film plays to open the scrubber, turn the wheel to move the playhead, and press Select/OK to jump. The runner log shows the helper restarting at 5,068 ms and decoding the remaining 749 frames of the test film.\n- Three audio-clock sync bugs were fixed in firmware/runner/video.c: AAC sample hashing now covers every sample, first-sync tracking uses the last started or displayed picture time, and the guest audio clock resets at end of film and when the movie changes. The video decoder helper podium-video is at /data/podium/bin/podium-video.\n- Known gap: holding Next/Previous while a film plays still leaves a green picture after release. Scrubber-OSD seeking is the working gesture for now.\n- Evidence: https://github.com/ryan-specter/y2linux-vpod/blob/main/docs/evidence/2026-12-24-video-swarm/repriseos-y2/README.md\n\nOther changes in this build:\n- Onboarding, erase and reset default to FAT32. The Developer erase row is now simply Erase. HFS+ stays experimental as Erase as HFS+ under Settings > Developer.\n- Normal setup boots the prepared guest. If starting the guest fails, the ready page reads \"Your iPod is ready\" then \"Click start to begin, then connect to your computer to add music, videos, photos, games (or whatever you like)\", with a Start button.\n- Our own RepriseOS extensions are published in repriseOS-extensions/packages/ in ryan-specter/y2linux-vpod and embedded in every image at /data/podium/own-extensions/. The player merges this catalog over the official RepriseOS catalog, so own ids win and offline use still works.\n- Own extensions can carry Linux files in a linux tar.gz payload. YouTube Music does this. The files stage with the extension, apply with backups, restore after a rootfs update, and restore on removal.\n- Added Update Extensions to RepriseOS Get More..., Iridium Get More and Quick Menu Get More. It updates all installed RepriseOS/Iridium/vPod extensions and our Rockbox add-ons. Rockbox add-ons go into every .rockbox and .rockbox-* profile, so they work on any Rockbox fork.\n- Official RepriseOS extensions, homebrew apps and games come from the same catalogs as the RepriseOS Installer desktop app. Click-wheel game zips come from ryan-specter/y2linux-vpod with the y1-community mirror as fallback.\n- All six first-install flavours carry the same host tools, runner, extensions, own packages/Linux payloads, Rockbox add-ons and HFS+ fixes. Only the curated firmware differs.\n- Extras (extension-manager) is version 0.5.0 and shows Update Extensions as its fifth category row. The bridge job for it is op 40.\n\nChecks: the zip was rebuilt after the video fixes. Video was verified on the Y2 on 24 December with the rebuilt runner and helper: changing frames through a full playthrough, pause holding the picture, resume advancing it, replay from the start, and scrubber-OSD seeking. USB passthrough was confirmed working on the Y2 by the owner on 24 December. Not every other row has been re-tested on this exact build; the project website lists what is verified. SHA-256 is in SHA256SUMS.\n",
       "assets": [
         {
           "name": "rom_y2-windows.zip",
@@ -83,8 +83,8 @@
           "platform": "windows",
           "model": "Y2",
           "type": "Stock",
-          "size": 358734066,
-          "sha256": "41bffff81dc34c70766656d261fe9731645a6e6cec4bdd75199ff276c758af0a",
+          "size": 358785582,
+          "sha256": "56d63fde07dabbfaa81c3ca6a558d0a35204c8b56d534c6ffb97b3a8a32f0bf1",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows.zip"
         },
@@ -94,8 +94,8 @@
           "platform": "windows-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 243827050,
-          "sha256": "82ef5f40d814390b5c2e42a698e56f1ce4d800c464ae015fa0cb33e62c25747a",
+          "size": 243878566,
+          "sha256": "8e65c60735b0e681d3d04322a01395910b1f51000cfbb3dae9bf126921bc9f04",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows-legacy.zip"
         },
@@ -105,8 +105,8 @@
           "platform": "linux",
           "model": "Y2",
           "type": "Stock",
-          "size": 470671352,
-          "sha256": "9967a2554615e73991bd1de2bb650bff4cfbd87ac22ab62442beb7cac77b22a9",
+          "size": 470722868,
+          "sha256": "1239964c2a855289c06d9e8deda6162959a062fe8b3c65fa31f8a6b54018378f",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux.zip"
         },
@@ -116,8 +116,8 @@
           "platform": "linux-arm64",
           "model": "Y2",
           "type": "Stock",
-          "size": 295574422,
-          "sha256": "2f5a7e04e10de821acd61a9194845c36c83a610a77d24bc4517bf582fe79ce3f",
+          "size": 295625938,
+          "sha256": "22cce34e5859c30e37098c725d540b005446fd1dbea78f13c789d66792b6cc81",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-arm64.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-arm64.zip"
         },
@@ -127,8 +127,8 @@
           "platform": "linux-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 242241381,
-          "sha256": "f04465a04ae0bcee0a8decdc4296c53f183f598c9aba0d1496764293d0738ead",
+          "size": 242292897,
+          "sha256": "620313266445d9732c0a18e9b31d0fe098b98349fd1195d3e5a14b6386f98a39",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-legacy.zip"
         },
@@ -138,8 +138,8 @@
           "platform": "macos",
           "model": "Y2",
           "type": "Stock",
-          "size": 278244008,
-          "sha256": "e4c2fd4abec31aecd690863a793b3a09de2634320948f2d38cf10cccd56c4d72",
+          "size": 278295524,
+          "sha256": "cb34668ec80a4298b579bed5a700585c1c0401333a4f3572894f8381a24455b7",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-macos.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-macos.zip"
         }
