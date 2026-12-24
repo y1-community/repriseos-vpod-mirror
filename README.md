@@ -2,11 +2,11 @@
 
 RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on the Innioasis Y2 on top of Iridium, the Linux distribution forked from Y2Linux.
 
-**Preview development build. Not a finished public release. Innioasis Updater entry: coming soon.**
+**RepriseOS preview release is available for the Innioasis Y2 in Innioasis Updater CE. Preview development build. Not a finished public release.**
 
 - Small site: https://y1-community.github.io/repriseos-vpod/
 - Preview release and `rom_y2.zip`: https://github.com/y1-community/repriseos-vpod/releases/tag/0.5.5
-- SHA-256 of `rom_y2.zip`: `7749c1b523eee4fda7f6f5193037e403a1a32dcae90b8a317df9f87adeb621ad`
+- SHA-256 of `rom_y2.zip`: `b7dff8f34d6c7504c79d3e68e81f3755da9b64f545ca81ab38596f7f149325e8`
 - Main project, documentation and progress: https://ryan-specter.github.io/y2linux-vpod/
 - How to get it and all preview builds: https://ryan-specter.github.io/y2linux-vpod/get/#preview
 - For developers: https://ryan-specter.github.io/y2linux-vpod/developers/
@@ -15,14 +15,14 @@ RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on 
 
 ## Get it in Innioasis Updater
 
-**This is iPod classic firmware.** RepriseOS is made for iPod classic hardware. vPod is the iPod Classic emulator that runs it on your Innioasis Y2, on top of Iridium, the Linux distribution forked from Y2Linux. Innioasis Updater installs it for you.
+**This is iPod classic firmware.** RepriseOS is made for iPod classic hardware. vPod is the iPod Classic emulator that runs it on your Innioasis Y2, on top of Iridium, the Linux distribution forked from Y2Linux.
 
-1. Connect your Y2 to your computer and open Innioasis Updater.
+1. Connect your Y2 to your computer and open Innioasis Updater CE.
 2. Choose RepriseOS in the firmware list for Y2.
 3. Click Install and leave the cable alone until the player finishes.
 4. Put the microSD card in if it is out, then follow the first-start questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
 
-**Coming Soon in Innioasis Updater.** Innioasis Updater releases are coming soon. Preview development builds for testers are in the release above. They are not the public Updater release yet.
+**RepriseOS and Rockbox preview releases are available for the Y2 in Innioasis Updater CE now.** Preview builds for PodBox, RockPod, iPod classic and Iridium Full are on GitHub; more firmwares will land in Updater CE in the future.
 
 **Flash first. Then the card.** Installing RepriseOS writes the player and leaves the card as it is. A new card is wiped and repartitioned for vPod on the first start. Back up your music and files first. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
 
@@ -31,12 +31,16 @@ RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on 
 **Bluetooth, Wi-Fi and Audio Output settings are always close.** Hold **Menu/Back** and **Select/OK** together at any time, on any screen, on any firmware: iPod classic, RepriseOS, Rockbox, PodBox or RockPod. The Quick Menu opens over what you are doing. Turn the wheel to Bluetooth, Wi-Fi or Audio Output, press Select/OK to open it, then press Menu/Back to close the menu and go back. Your music keeps playing.
 
 **Power and Hold.** The Y2 has no separate Hold switch. A short press of **Power** turns Hold on or off on a lit screen. While Hold is on, the wheel, buttons and Quick Menu are ignored, but music keeps playing. Press Power again to unlock. On a dark screen, Power only wakes the screen; if Hold was on, press Power again to unlock. Hold Power for about 10 seconds to restart the Y2.
+## Video
+
+**Video playback is fixed in the 24 December preview build.** H.264 movies play with sound, pause and resume, and replay from the start. While a film plays, press Select/OK to open the scrubber: turn the wheel to move the playhead, then press Select/OK to jump there. This was checked on the Y2 with the rebuilt package. Holding Next or Previous on a film still leaves a green picture after you let go; that fix is still to come. See [What works tonight](https://ryan-specter.github.io/y2linux-vpod/progress/).
 
 ## What is inside
 
 - RepriseOS 0.5.5 for iPod classic hardware, run by vPod on the Y2.
 - The vPod extensions: Wi-Fi, Bluetooth, YouTube Music, Credits and Get More.
 - The osos 2.0.5 base firmware.
+- Fixed H.264 video playback and scrubber seeking, confirmed on the Y2.
 
 ## Build this zip yourself
 
