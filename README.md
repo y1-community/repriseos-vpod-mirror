@@ -17,30 +17,32 @@ RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on 
 
 **This is iPod classic firmware.** RepriseOS is made for iPod classic hardware. vPod is the iPod Classic emulator that runs it on your Innioasis Y2, on top of Iridium, the Linux distribution forked from Y2Linux.
 
-1. Connect your Y2 to your computer and open Innioasis Updater CE.
-2. Choose RepriseOS in the firmware list for Y2.
-3. Click Install and leave the cable alone until the player finishes.
-4. Put the microSD card in if it is out, then follow the first-start questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
+1. Take the microSD card out of the Y2.
+2. Connect your Y2 to your computer and open Innioasis Updater CE.
+3. Choose RepriseOS in the firmware list for Y2.
+4. Click Install and leave the cable alone until the player has started.
+5. Read [what happens to the card](https://ryan-specter.github.io/y2linux-vpod/guide/#card), then put it in and follow the questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
 
 **RepriseOS and Rockbox preview releases are available for the Y2 in Innioasis Updater CE now.** Preview builds for PodBox, RockPod, iPod classic and Iridium Full are on GitHub; more firmwares will land in Updater CE in the future.
 
-**Flash first. Then the card.** Installing RepriseOS writes the player and leaves the card as it is. A new card is wiped and repartitioned for vPod on the first start. Back up your music and files first. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
+**The card goes in last.** Take the microSD card out, install RepriseOS, and put the card in when the player has started and asks for it. A new card is erased and divided in two: one part for your iPod, one for the programs of the player’s own Linux. Copy your files off it first. A card that already holds a vPod is kept as it is. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
 
 ## The Quick Menu on every firmware
 
 **Bluetooth, Wi-Fi and Audio Output settings are always close.** Hold **Menu/Back** and **Select/OK** together at any time, on any screen, on any firmware: iPod classic, RepriseOS, Rockbox, PodBox or RockPod. The Quick Menu opens over what you are doing. Turn the wheel to Bluetooth, Wi-Fi or Audio Output, press Select/OK to open it, then press Menu/Back to close the menu and go back. Your music keeps playing.
 
 **Power and Hold.** The Y2 has no separate Hold switch. A short press of **Power** turns Hold on or off on a lit screen. While Hold is on, the wheel, buttons and Quick Menu are ignored, but music keeps playing. Press Power again to unlock. On a dark screen, Power only wakes the screen; if Hold was on, press Power again to unlock. Hold Power for about 10 seconds to restart the Y2.
+
+FM radio and voice recording are not supported yet. See [what is not built yet](https://ryan-specter.github.io/y2linux-vpod/ipod-classic/#not-yet).
 ## Video
 
-**Video playback is fixed in the 24 December preview build.** H.264 movies play with sound, pause and resume, and replay from the start. While a film plays, press Select/OK to open the scrubber: turn the wheel to move the playhead, then press Select/OK to jump there. This was checked on the Y2 with the rebuilt package. Holding Next or Previous on a film still leaves a green picture after you let go; that fix is still to come. See [What works tonight](https://ryan-specter.github.io/y2linux-vpod/progress/).
+RepriseOS opens a film on the Y2, but the picture stutters, and jumping to another place goes wrong. Rockbox plays films smoothly today. [Known problems today](https://ryan-specter.github.io/y2linux-vpod/progress/#limits) says when that changes.
 
 ## What is inside
 
 - RepriseOS 0.5.5 for iPod classic hardware, run by vPod on the Y2.
 - The vPod extensions: Wi-Fi, Bluetooth, YouTube Music, Credits and Get More.
 - The osos 2.0.5 base firmware.
-- Fixed H.264 video playback and scrubber seeking, confirmed on the Y2.
 
 ## Build this zip yourself
 
@@ -86,7 +88,7 @@ The builder reads every firmware payload from the tree or the fetched inputs: th
 
 ## Status
 
-Preview package. Not every real-world row has been re-tested on this exact build. The project website and the release notes say what is verified and what is not.
+This is a preview. We use it on our own Y2. The project website says what works and what still goes wrong.
 
 RepriseOS is made by its maintainers at <a href="https://repriseos.com">repriseos.com</a> and is not an official RepriseOS release.
 
