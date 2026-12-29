@@ -2,11 +2,13 @@
 
 RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on the Innioasis Y2 on top of Iridium, the Linux distribution forked from Y2Linux.
 
-**RepriseOS preview release is available for the Innioasis Y2 in Innioasis Updater CE. Preview development build. Not a finished public release.**
+**RepriseOS preview release is available for the Innioasis Y2 in Innioasis Updater CE. Preview development build. Not a finished public release. You are testing a brand new emulator. Report an issue on [GitHub](https://github.com/ryan-specter/y2linux-vpod/issues/new), or join the [Discord](https://discord.gg/zHrT2zrcek).**
+
+**You are testing a brand new emulator.** vPod is a new iPod classic emulator, and Iridium is the Linux distribution that runs it on the Innioasis Y2. The software is still in development and can have bugs. Report an issue on [GitHub](https://github.com/ryan-specter/y2linux-vpod/issues/new), or join the [Discord](https://discord.gg/zHrT2zrcek) and send a message.
 
 - Small site: https://y1-community.github.io/repriseos-vpod/
 - Preview release and `rom_y2.zip`: https://github.com/y1-community/repriseos-vpod/releases/tag/0.5.5
-- SHA-256 of `rom_y2.zip`: `b7dff8f34d6c7504c79d3e68e81f3755da9b64f545ca81ab38596f7f149325e8`
+- SHA-256 of `rom_y2.zip`: `1e01cdc29446b74769baddeb3eb5f4b2d3186259aa3ceab19cb03aee71936785`
 - Main project, documentation and progress: https://ryan-specter.github.io/y2linux-vpod/
 - How to get it and all preview builds: https://ryan-specter.github.io/y2linux-vpod/get/#preview
 - For developers: https://ryan-specter.github.io/y2linux-vpod/developers/
@@ -21,7 +23,7 @@ RepriseOS is iPod classic firmware. vPod, the iPod Classic emulator, runs it on 
 2. Connect your Y2 to your computer and open Innioasis Updater CE.
 3. Choose RepriseOS in the firmware list for Y2.
 4. Click Install and leave the cable alone until the player has started.
-5. Read [what happens to the card](https://ryan-specter.github.io/y2linux-vpod/guide/#card), then put it in and follow the questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
+5. Read [what happens to the card](https://ryan-specter.github.io/y2linux-vpod/guide/repriseos/#card), then put it in and follow the questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
 
 **RepriseOS and Rockbox preview releases are available for the Y2 in Innioasis Updater CE now.** Preview builds for PodBox, RockPod, iPod classic and Iridium Full are on GitHub; more firmwares will land in Updater CE in the future.
 
@@ -53,8 +55,8 @@ The zip is built from the main [vPod Linux tree](https://github.com/ryan-specter
 ```sh
 git clone https://github.com/ryan-specter/y2linux-vpod.git
 cd y2linux-vpod
-# Y2Linux 1.0 Beta 9.3.71, radio firmware, Rockbox/PodBox/RockPod and Classic inputs
-tools/fetch-first-install-inputs baseline-324
+# Y2Linux 1.0 Beta 9.3.73, radio firmware, Rockbox/PodBox/RockPod and Classic inputs
+tools/fetch-first-install-inputs baseline-326
 # ARM binaries, host tools, RVX extensions and Rockbox plugin builds (Linux with the cross compiler)
 CROSS=arm-linux-gnueabihf- tools/build-poc.sh
 tools/build-rvx --sdk firmware/.cache/rvx-sdk/repriseos-rvx-sdk-2.21.0 \
@@ -62,9 +64,9 @@ tools/build-rvx --sdk firmware/.cache/rvx-sdk/repriseos-rvx-sdk-2.21.0 \
 make -C firmware/rockbox-plugins rocks
 # Pack our own extensions, Linux payloads and Rockbox add-ons into repriseOS-extensions/packages/
 python3 tools/pack-own-extensions
-# Build this flavour (output: firmware/out/<Package>-1.0.0-beta.9.3.71-r1-first-flash.zip)
+# Build this flavour (output: firmware/out/<Package>-1.0.0-beta.9.3.73-r1-first-flash.zip)
 python3 firmware/make-flash-package.py --experience vpod-reprise \
-  --release firmware/.cache/ci-inputs/y2linux/Y2Linux-1.0.0-beta.9.3.71-first-install \
+  --release firmware/.cache/ci-inputs/y2linux/Y2Linux-1.0.0-beta.9.3.73-first-install \
   --radio-firmware firmware/.cache/ci-inputs/radiofw \
   --classic-reprise firmware/guest/classic-2.0.5/reprise.bin --classic-osos firmware/guest/classic-2.0.5/osos.bin --classic-rvx firmware/guest/classic-2.0.5/extensions \
   --no-owner-key --out firmware/out
