@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:51:33Z",
+  "generated_at": "2026-12-30T10:55:18Z",
   "source_repo": "y1-community/repriseos-vpod",
   "source_fallback_repo": "ryan-specter/repriseos-vpod",
   "mirror_repo": "y1-community/repriseos-vpod-mirror",
@@ -75,7 +75,7 @@
       "source_fallback_url": "https://github.com/ryan-specter/repriseos-vpod/releases/tag/0.5.5",
       "published_at": "2026-12-24T03:40:45Z",
       "prerelease": false,
-      "source_notes": "Preview development build. Not a finished release.\n\nYou are testing a brand new emulator (vPod) and Iridium on an Innioasis Y2. Bugs are expected. Report a problem on GitHub: https://github.com/ryan-specter/y2linux-vpod/issues/new or join the Discord: https://discord.gg/zHrT2zrcek\n\nBuilt from `master` `58cf243d` (public `origin/main` `51e316a4`) with Y2Linux 1.0.0-beta.9.3.73. Flavour: RepriseOS 0.5.5 for Innioasis Y2 (`rom_y2.zip`).\n\n- **Source archive:** `RepriseOS-1.0.0-beta.9.3.73-r17-first-flash.zip` (uploaded as `rom_y2.zip`)\n- **SHA-256:** `dde863aabca16dea2c5b46093e47466781ab6b32b6f1bc321a20e71665537fc2`\n- **Profile:** `vpod-reprise`, `--no-owner-key`, `BOOTIMG user_debug=0`, radio firmware included, `--iridium-revision 17`.\n\n### What changed in r17\n- FM Radio: native OSOS Radio row, right-hand pane and Radio screen in On mode, live frequency updates, jack-gated visibility, searchable location picker (Open-Meteo), and tuner/audio shutdown on 3.5 mm jack removal even when the guest Radio screen is idle or paused.\n- Quick Menu: Hold Power 0.5 s (with or without release) opens it; an Unlock row appears when the device is locked.\n- Boot: OS X Tiger style white throbber stays animated on boot screens; text only on errors.\n- USB: netlink uevent hot-plug waiter for faster plug, charger and passthrough responses; passthrough eject fix; faster bridge I/O.\n- GPU/framebuffer: iridium-gpu fallback fixes; lower frame-hash cost; early boot logo and charging art updates.\n- Extensions: y2-radio 0.4.0, y2-tvout, updated Settings/Credits/Help/Report Bug icons.\n\n### Checked on the host\n- `unzip -tq` and inner `SHA256SUMS` pass for all six r17 zips.\n- Host tests: `test-present.sh`, `test-fm-online-rds.sh`, `test-power-quick-menu.sh`, `test-emulator-hal.sh`, `test-dock.sh`, `test-s5l8702.sh`, `test-accessory.sh`, `test-y2-host.sh`, `test-usbd-guest.sh`, `tools/classic-inputs`, `tools/hwmap check`, y2-radio state tests, site checks.\n\n### Not tested on a Y2\n- This exact package zip was **not flashed** to a Y2 for this release (owner waiver). The current tree was staged to a live Y2 over SSH for runtime checks, but the packaged flash image itself was not flashed.\n- Physical 3.5 mm jack removal was simulated with the jack flag; a listening test was not run.\n- Real iPod Classic parity and Windows/Linux sync were not re-run for r17.\n- Turbo/GPU load and long battery run on Y2 were not measured for r17.\n\n### Safety\nFlashing writes `BOOTIMG`, `RECOVERY`, `ANDROID` (`Y2ROOT.img`) and `USRDATA` (`Y2DATA.img`) only. Preloader, LK, partition tables, NVRAM and calibration are never written. In SP Flash Tool use **Download Only**, never Format All + Download. Verify `SHA256SUMS` before flashing.\n",
+      "source_notes": "Preview development build. Not a finished release.\n\nYou are testing a brand new emulator (vPod) and Iridium on an Innioasis Y2. Bugs are expected. Report a problem on GitHub: https://github.com/ryan-specter/y2linux-vpod/issues/new or join the Discord: https://discord.gg/zHrT2zrcek\n\nBuilt from `master` `b40a2d09` (public `origin/main` `b9533bb0`) with Y2Linux 1.0.0-beta.9.3.73. Flavour: RepriseOS 0.5.5 for Innioasis Y2 (`rom_y2.zip`).\n\n- **Source archive:** `RepriseOS-1.0.0-beta.9.3.73-r18-first-flash.zip` (uploaded as `rom_y2.zip`)\n- **SHA-256:** `27bb06e149524d1362fe4c3c28b640cfcb1f18df4f42f315d1086041be4418a1`\n- **Profile:** revision 18, first-flash package, no owner SSH key, boot image `user_debug=0`, verified radio firmware included.\n\nThis r18 package is built from `master` `b40a2d09` (public `origin/main` `b9533bb0`) with the shared runner fixes and firmware extensions synced across the platform branches below:\n\n- Linux: `acec9288`\n- Alpine armv7: `be08d433`\n- Windows: `9226e546`\n- iOS: `1eeaff9a`\n- Android: `b8049ecc`\n- macOS: `38d677e9`\n- Y2Reborn SDK: `3ed66436`\n- Iridium Y2: `f3ec85ac`\n\n### What changed in r18\n- Includes the current ARM Y2 runner (`runner-y2` SHA-256 `ea9de171d0645298ee8cb348798a03a78bd2c7fc1c4cd17b5560e7b081d58bfb`) and freshly rebuilt Y2 host programs.\n- Includes the shared audio and guest fixes: native FM/USB state handlers, corrected audio DMA timing and Rockbox drift anchor, Voice Memos mute restore, and the synced Voice Memos and YouTube Music extensions.\n- Sets the Y2 kernel `user_debug=0` in the boot image. Includes verified radio firmware and the flavour-specific Classic firmware and Rockbox payloads.\n\n### Checks run\n- Each package was built with `--iridium-revision 18`; the package builder reported clean image checks and verified BOOTIMG and RECOVERY byte-level content.\n- `unzip -tq` and every entry in each package's inner `SHA256SUMS` passed on the final ZIP.\n- The current ARM `runner-y2` hash was checked against the copy embedded in the Iridium Y2ROOT seed.\n\n### Not tested on a Y2\n- These exact r18 ZIPs were **not flashed to or started on a Y2**. The Y2 was offline (`192.168.1.168`: no route; `10.42.0.1`: timeout), and `/data/podium/LOCK` could not be checked. Do not treat these packages as live-device tested.\n- Physical radio, microphone, USB, battery, screen, and Classic sync behavior were not checked for these package builds.\n\n### Safety\nFlashing writes BOOTIMG, RECOVERY, ANDROID (`Y2ROOT.img`) and USRDATA (`Y2DATA.img`) only. Preloader, LK, partition tables, NVRAM and calibration are not written by this package. In SP Flash Tool use **Download Only**, never Format All + Download. Verify `SHA256SUMS` before flashing.\n",
       "assets": [
         {
           "name": "rom_y2-windows.zip",
@@ -83,8 +83,8 @@
           "platform": "windows",
           "model": "Y2",
           "type": "Stock",
-          "size": 456308455,
-          "sha256": "5ab350288154ac565653d1d619c5b2ad07a34c4dcb5f101745d0c013ba7dfbf3",
+          "size": 456320451,
+          "sha256": "a891481e1ebe6c71f5d1658143d7104c849c37bf731e4607d6e9e0cebd1ab811",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows.zip"
         },
@@ -94,8 +94,8 @@
           "platform": "windows-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 341401439,
-          "sha256": "26900704967fb840a30c03c1fca94729f58ae73e781ee6a6934364e980385eec",
+          "size": 341413435,
+          "sha256": "615ce50bc609e1722bde5933ff3833674f50a43e13edfce3a88f37c38dd441dd",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-windows-legacy.zip"
         },
@@ -105,8 +105,8 @@
           "platform": "linux",
           "model": "Y2",
           "type": "Stock",
-          "size": 568245741,
-          "sha256": "ca06ea14259019bf9d8522b6a92a2d1dda596c5df6870591978b4290a0fd8a4d",
+          "size": 568257737,
+          "sha256": "cd6901737799d563216ad5a8d3a1263960d0da3fe870d7a1f3f3e00a12098c79",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux.zip"
         },
@@ -116,8 +116,8 @@
           "platform": "linux-arm64",
           "model": "Y2",
           "type": "Stock",
-          "size": 393148811,
-          "sha256": "0a5d27e150a6180cefd8b720f89161d0265950ebf99a0cf5f0785b43302e8f7e",
+          "size": 393160807,
+          "sha256": "54124a58830cb18775abd9388227aa6017f472f4656a4e98fed7197ae3c90a95",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-arm64.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-arm64.zip"
         },
@@ -127,8 +127,8 @@
           "platform": "linux-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 339815770,
-          "sha256": "eef779180c5c0868c611aa06725e042f8dd501f9d1c4484c0f9815d2ede36f49",
+          "size": 339827766,
+          "sha256": "4db146f3a236c99971892cf57546d6c9bbf602a4764539b43b4334d4cd72027b",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-linux-legacy.zip"
         },
@@ -138,8 +138,8 @@
           "platform": "macos",
           "model": "Y2",
           "type": "Stock",
-          "size": 375818387,
-          "sha256": "1f2bf137608c88f07c38cd7ff69c36fd9bacec3a2770f2962dafce861010d94f",
+          "size": 375830383,
+          "sha256": "1678a1b91c47894ae19a23658597c09d5daea608c685b0fd2555f3118f770e65",
           "url": "https://github.com/y1-community/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-macos.zip",
           "fallback_url": "https://github.com/ryan-specter/repriseos-vpod-mirror/releases/download/0.5.5/rom_y2-macos.zip"
         }
